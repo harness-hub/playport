@@ -1,48 +1,58 @@
 # Playport
 
-Playport provides a small CLI for discovering demo folders and building a lightweight playground output.
+**Turn raw demo folders into a polished, shareable playground in minutes.**
 
-## Folder conventions
+> 📸 **GIF/screenshot placeholder:** add a short product capture here (for example `assets/playport-demo.gif`).
 
-Use one folder per demo under your examples root:
+## Why
 
-```text
-examples/
-  <demo-name>/
-    metadata.json
-    # if metadata.type === "browser":
-    index.html and/or main.js
-    # if metadata.type === "terminal":
-    command.txt + transcript.txt
-```
+Demos often end up scattered across folders with inconsistent setup and no clean way to share them. Playport scans a single examples directory, enforces a simple convention, and builds a static showcase page you can open or publish anywhere.
 
-- `metadata.json` must include `name`, `description`, and `type` (`browser` or `terminal`).
-- Browser demos require at least one entry file: `index.html` or `main.js`.
-- Terminal demos require both `command.txt` and `transcript.txt`.
+## Install
 
-## Commands
+Playport is currently used as a **repo-local CLI** (not a published npm package):
 
 ```bash
-playport discover <examplesDir>
-playport build <examplesDir> --out-dir <dir>
+npm install
 ```
-
-- `discover` validates and lists demos from `metadata.json`.
-- `build` generates:
-  - `index.html`
-  - `manifest.json`
-  in the output directory (`dist` by default).
 
 ## Quickstart
 
 ```bash
 npm install
+npm run playport -- --help
 npm run discover -- ./examples
 npm run build -- ./examples --out-dir dist
 ```
 
-You can also run the CLI directly:
+This generates `dist/index.html` and `dist/manifest.json`.
 
-```bash
-npx tsx src/index.ts --help
-```
+## Features
+
+- **Folder-based discovery:** scans each subdirectory in your examples root.
+- **Convention validation:** checks required `metadata.json` fields (`name`, `description`, `type`) and runtime-specific files.
+- **Two runtime types:** supports `browser` and `terminal` demos.
+- **Static build output:** writes `index.html` + `manifest.json` to `dist/` (or a custom `--out-dir`).
+- **Rich demo cards:** browser previews via iframe, terminal command/transcript panes, and embedded source panels (for example `index.html`, `main.js`, `command.txt`, `transcript.txt`).
+
+## Examples
+
+- `examples/browser-counter` — browser demo with `index.html` + `main.js` (interactive counter preview).
+- `examples/terminal-hello` — terminal walkthrough from `command.txt` and `transcript.txt`.
+
+## Roadmap
+
+- Richer demo metadata (tags, grouping, ordering).
+- Better gallery UX (search/filter, improved layout controls).
+- Optional packaging/publishing workflows once distribution requirements are finalized.
+
+## Contributing
+
+1. Fork and create a feature branch.
+2. Make your change and keep it focused.
+3. Run `npm test` and the CLI quickstart commands.
+4. Open a PR with a clear description.
+
+## License
+
+MIT — see [LICENSE](./LICENSE).
