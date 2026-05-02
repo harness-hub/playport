@@ -3,7 +3,10 @@
   "private": true,
   "version": "0.1.0",
   "scripts": {
-    "hello": "tsx src/index.ts"
+    "playport": "tsx src/index.ts",
+    "hello": "tsx src/index.ts hello",
+    "discover": "tsx src/index.ts discover",
+    "build": "tsx src/index.ts build"
   },
   "devDependencies": {
     "tsx": "^4.19.2"

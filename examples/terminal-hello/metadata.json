@@ -1,0 +1,9 @@
+{
+  "name": "terminal-hello",
+  "id": "terminal-hello",
+  "type": "terminal",
+  "title": "Terminal Hello",
+  "description": "A tiny terminal walkthrough that echoes Playport progress.",
+  "commandFile": "command.txt",
+  "transcriptFile": "transcript.txt"
+}

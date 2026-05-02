@@ -1,0 +1,6 @@
+$ node -e 'const steps=["plan","build","ship"]; console.log("Playport terminal demo"); steps.forEach((step, i) => console.log(`${i + 1}. ${step}`)); console.log("Done.");'
+Playport terminal demo
+1. plan
+2. build
+3. ship
+Done.

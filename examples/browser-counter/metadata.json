@@ -1,0 +1,5 @@
+{
+  "name": "browser-counter",
+  "type": "browser",
+  "description": "Simple browser counter demo with increment and reset buttons."
+}
