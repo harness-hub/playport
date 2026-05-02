@@ -51,6 +51,7 @@ describe('shared helpers', () => {
     const relativePath = './nested/file.txt';
     const resolvedPath = resolvePath(baseDir, relativePath);
     expect(resolvedPath).toBe(path.resolve(baseDir, relativePath));
+    expect(ensureInside(baseDir, baseDir)).toBe(path.resolve(baseDir));
 
     const insidePath = path.join(baseDir, 'nested', 'file.txt');
     expect(ensureInside(baseDir, insidePath)).toBe(path.resolve(insidePath));

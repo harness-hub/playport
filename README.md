@@ -20,6 +20,7 @@ npm install
 
 ```bash
 npm install
+npm test
 npm run playport -- --help
 npm run discover -- ./examples
 npm run build -- ./examples --out-dir dist

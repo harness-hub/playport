@@ -27,6 +27,20 @@ describe('demo runtime rendering', () => {
     expect(html).toContain('<div class="demo-card__code-grid">');
     expect(html).toContain('data-language="js"');
     expect(html).toContain('<header class="code-panel__title">main.js</header>');
+
+    const section = renderBrowserDemoSection(
+      [
+        {
+          id: 'browser-1',
+          title: 'Counter Demo',
+          description: 'Simple browser preview.',
+          iframeSrc: '/demos/counter.html',
+        },
+      ],
+      'Browser demos'
+    );
+    expect(section).toContain('<section id="browser-demos" class="demo-section">');
+    expect(section).toContain('<h2>Browser demos</h2>');
   });
 
   it('renders terminal cards with command and transcript sections', () => {
@@ -48,6 +62,20 @@ describe('demo runtime rendering', () => {
       '<pre class="terminal-preview__output"><code>Built playground for 3 demo(s).</code></pre>'
     );
     expect(html).toContain('<div class="demo-card__code-grid">');
+
+    const section = renderTerminalDemoSection(
+      [
+        {
+          id: 'terminal-1',
+          title: 'CLI Demo',
+          command: 'npm run build',
+          transcript: 'Built playground for 3 demo(s).',
+        },
+      ],
+      'Terminal demos'
+    );
+    expect(section).toContain('<section id="terminal-demos" class="demo-section">');
+    expect(section).toContain('<h2>Terminal demos</h2>');
   });
 
   it('returns empty strings for empty browser and terminal sections', () => {
@@ -89,7 +117,9 @@ describe('demo runtime rendering', () => {
       transcript,
     });
 
-    expect(html).toContain('&lt;danger&gt;&amp;&#39;');
+    expect(html).toContain(
+      '<pre class="terminal-preview__command"><code>echo &quot;&lt;danger&gt;&amp;&#39;&quot;</code></pre>'
+    );
     expect(html).toContain(
       '<pre class="terminal-preview__output"><code>Line 1: &lt;ok&gt; &amp; &quot;quoted&quot; and &#39;single&#39;</code></pre>'
     );
